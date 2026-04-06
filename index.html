@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContaPro | Asesoría Contable Profesional</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2f7;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #0a2540, #007bff);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* CONTENEDOR */
+.container {
+    padding: 20px;
+}
+
+/* TARJETAS */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* BOTONES */
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.box {
+    flex: 1;
+    background: #007bff;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    background: #0a2540;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📊 ContaPro</h1>
+    <p>Soluciones contables para estudiantes y negocios</p>
+</header>
+
+<div class="container">
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+        <div class="box">
+            <h3>Ingresos</h3>
+            <p id="totalIngresos">S/ 0</p>
+        </div>
+        <div class="box">
+            <h3>Gastos</h3>
+            <p id="totalGastos">S/ 0</p>
+        </div>
+        <div class="box">
+            <h3>Ganancia</h3>
+            <p id="ganancia">S/ 0</p>
+        </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div class="card">
+        <h2>💰 Registrar Movimientos</h2>
+        <input type="number" id="monto" placeholder="Monto">
+        <select id="tipo">
+            <option value="ingreso">Ingreso</option>
+            <option value="gasto">Gasto</option>
+        </select><br><br>
+        <button onclick="agregar()">Agregar</button>
+    </div>
+
+    <!-- LISTA -->
+    <div class="card">
+        <h2>📋 Historial</h2>
+        <ul id="lista"></ul>
+    </div>
+
+    <!-- UNIVERSIDAD -->
+    <div class="card">
+        <h2>🎓 Trabajos Universitarios</h2>
+        <p>✔ Estados financieros</p>
+        <p>✔ Asientos contables (PCGE)</p>
+        <p>✔ NIC y NIIF</p>
+        <button onclick="whatsapp()">Solicitar ayuda</button>
+    </div>
+
+    <!-- EMPRESAS -->
+    <div class="card">
+        <h2>🏢 Asesoría para Empresas</h2>
+        <p>✔ Control financiero</p>
+        <p>✔ Organización contable</p>
+        <p>✔ Reducción de errores</p>
+        <button onclick="whatsapp()">Solicitar asesoría</button>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="card">
+        <h2>📞 Contacto</h2>
+        <p>📱 965231188</p>
+        <button onclick="whatsapp()">Escríbeme por WhatsApp</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 ContaPro | Contabilidad Profesional</p>
+</footer>
+
+<script>
+let ingresos = 0;
+let gastos = 0;
+
+function agregar() {
+    let monto = parseFloat(document.getElementById("monto").value);
+    let tipo = document.getElementById("tipo").value;
+
+    if (!monto) return;
+
+    let lista = document.getElementById("lista");
+    let item = document.createElement("li");
+
+    if (tipo === "ingreso") {
+        ingresos += monto;
+        item.textContent = "Ingreso: S/ " + monto;
+    } else {
+        gastos += monto;
+        item.textContent = "Gasto: S/ " + monto;
+    }
+
+    lista.appendChild(item);
+    actualizar();
+}
+
+function actualizar() {
+    document.getElementById("totalIngresos").textContent = "S/ " + ingresos;
+    document.getElementById("totalGastos").textContent = "S/ " + gastos;
+    document.getElementById("ganancia").textContent = "S/ " + (ingresos - gastos);
+}
+
+function whatsapp() {
+    window.open("https://wa.me/51965231188?text=Hola,%20quiero%20información%20sobre%20servicios%20contables");
+}
+</script>
+
+</body>
+</html>
